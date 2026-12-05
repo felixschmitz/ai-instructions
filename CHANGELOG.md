@@ -5,6 +5,10 @@ All notable changes to this repository are recorded here, following
 
 ## [Unreleased]
 
+- Add the `polars.md` package rule (lazy pipelines, expressions, order and nulls,
+  `Enum`/`Categorical`, Parquet, pandas boundary), route it in `rules/INDEX.md` and the
+  `tier-b-research` profile, and narrow `pandas.md` to analysis code.
+
 - Relax the branch naming convention: tool-generated branch names are fine if the PR
   body links the issue; the PR review command checks the issue link instead.
 
