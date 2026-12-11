@@ -9,6 +9,10 @@ All notable changes to this repository are recorded here, following
   `Enum`/`Categorical`, Parquet, pandas boundary), route it in `rules/INDEX.md` and the
   `tier-b-research` profile, and narrow `pandas.md` to analysis code.
 
+- Add the `tier-d-project` profile for small, non-research coding projects: core Python,
+  project structure, pytask, NumPy, and the GitHub workflow, with package rules (Polars,
+  pandas, plotting, ML) routed through `rules/INDEX.md`.
+
 - Relax the branch naming convention: tool-generated branch names are fine if the PR
   body links the issue; the PR review command checks the issue link instead.
 

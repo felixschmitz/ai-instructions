@@ -91,6 +91,13 @@ for reading, cleaning, merging, and aggregating data. Analysis code that needs p
   `category`, `null` becomes `NaN` or `<NA>` depending on the dtype, and `pl.String`
   becomes a pandas string dtype.
 
+## NumPy And Scikit-Learn Boundary
+
+- Convert to NumPy only at the boundary of a library that requires arrays
+  (`DataFrame.to_numpy()`, `Series.to_numpy()`), and convert results back with an
+  explicit schema.
+- Keep the conversion inside the pure helper that calls the library, not in tasks.
+
 ## Testing
 
 - Test each expression helper on a small `pl.DataFrame` with assertions from
@@ -119,4 +126,8 @@ for reading, cleaning, merging, and aggregating data. Analysis code that needs p
 - When a project-local instruction names another format or API (for example a Feather
   I/O convention), follow the local instruction and state the conflict with this rule
   in the summary instead of silently overriding either.
+- When translating pandas code, replace index-based logic with explicit key columns;
+  Polars has no index.
+- Do not introduce pandas into a Polars data-management stage; pandas belongs to the
+  analysis code that reads the Parquet output.
 - Do not add Polars to a project that has no Polars dependency without asking.
