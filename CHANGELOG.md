@@ -5,8 +5,9 @@ All notable changes to this repository are recorded here, following
 
 ## [Unreleased]
 
-- Add the `polars.md` package rule (expression-based data management with Polars) and
-  route it in `rules/INDEX.md`.
+- Add the `polars.md` package rule (lazy pipelines, expressions, order and nulls,
+  `Enum`/`Categorical`, Parquet, pandas boundary), route it in `rules/INDEX.md` and the
+  `tier-b-research` profile, and narrow `pandas.md` to analysis code.
 
 - Add the `tier-d-project` profile for small, non-research coding projects: core Python,
   project structure, pytask, NumPy, and the GitHub workflow, with package rules (Polars,

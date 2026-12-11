@@ -1,6 +1,10 @@
 # Pandas Standards
 
-Pandas-specific practices for data management and tabular transformations.
+Pandas-specific practices for analysis and tabular transformations.
+
+Scope: pandas is for analysis code (statistics, regressions, tables, plotting) and for
+projects without Polars. Data-management pipelines in a project that uses Polars follow
+`polars.md`; pandas reads their Parquet output with `pd.read_parquet`.
 
 - Assume `pandas >= 3.0`. Do not configure legacy `pd.options` for copy-on-write or
   string inference.
