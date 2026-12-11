@@ -21,11 +21,10 @@ for reading, cleaning, merging, and aggregating data. Analysis code that needs p
   tables, test data) or where a step needs materialized data.
 - Functions take and return `pl.LazyFrame`. Do not call `.collect()` inside helpers;
   collect once, at the task boundary, if the result must be in memory.
-- Prefer `sink_parquet` for results larger than memory; it streams batches to disk.
-  Use `.collect(engine="streaming")` when a materialized frame is needed from a large
-  scan.
-- Pass the columns and filters through the scan and let the optimizer push them down.
-  Do not hand-roll batching over rows or record batches when a lazy query suffices.
+- Prefer `sink_parquet` for results larger than memory; it streams batches to disk. Use
+  `.collect(engine="streaming")` when a materialized frame is needed from a large scan.
+- Pass the columns and filters through the scan and let the optimizer push them down. Do
+  not hand-roll batching over rows or record batches when a lazy query suffices.
 - Inspect a plan with `.explain()` when a query is slow or uses more memory than
   expected.
 
@@ -47,9 +46,9 @@ for reading, cleaning, merging, and aggregating data. Analysis code that needs p
 ## Order And Nulls
 
 - Group-bys and `unique` do not preserve row order. Pass `maintain_order=True` to
-  `group_by(...)`, `unique(...)`, and `pivot` when the order matters, or sort
-  explicitly on a full key afterwards. Parallel and streaming execution give no row
-  order guarantee either, so sort before comparing or writing ordered output.
+  `group_by(...)`, `unique(...)`, and `pivot` when the order matters, or sort explicitly
+  on a full key afterwards. Parallel and streaming execution give no row order guarantee
+  either, so sort before comparing or writing ordered output.
 - Polars separates `null` (missing) from `NaN` (a float value). Missing data is `null`;
   test with `is_null()` / `fill_null()`, not `is_nan()`. Convert `NaN` from external
   float sources to `null` once, at the boundary, with `.fill_nan(None)`.
@@ -124,8 +123,8 @@ for reading, cleaning, merging, and aggregating data. Analysis code that needs p
 
 - Default to lazy expressions and Parquet; do not write pandas-style code in Polars.
 - When a project-local instruction names another format or API (for example a Feather
-  I/O convention), follow the local instruction and state the conflict with this rule
-  in the summary instead of silently overriding either.
+  I/O convention), follow the local instruction and state the conflict with this rule in
+  the summary instead of silently overriding either.
 - When translating pandas code, replace index-based logic with explicit key columns;
   Polars has no index.
 - Do not introduce pandas into a Polars data-management stage; pandas belongs to the
